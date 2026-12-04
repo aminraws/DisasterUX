@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import SignUpPage from './SignUpPage';
-import SignInPage from './PhysicsLogin';
+import SignInPage from './SignInPage';
+import SarkariPariksha from './SarkariPariksha';
 
 export default function App() {
-  const [page, setPage] = useState('signup'); // 'signup' | 'signin' | 'dashboard'
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('disaster_app_user'));
@@ -11,6 +11,9 @@ export default function App() {
       return null;
     }
   });
+
+  // Start on signup if no user exists, otherwise signin
+  const [page, setPage] = useState(() => (user ? 'signin' : 'signup'));
 
   if (page === 'signup') {
     return (
@@ -29,7 +32,7 @@ export default function App() {
       <SignInPage
         onSignInSuccess={(loggedInUser) => {
           setUser(loggedInUser);
-          setPage('dashboard');
+          setPage('pariksha');
         }}
         onSwitchToSignUp={() => setPage('signup')}
       />
@@ -37,10 +40,11 @@ export default function App() {
   }
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'Georgia, serif' }}>
-      <h1>Welcome, {user?.name}!</h1>
-      <p>Gender: {user?.gender?.label} | DOB: {user?.dob} | Phone: {user?.phone}</p>
-      <button onClick={() => setPage('signin')}>Logout</button>
-    </div>
+    <SarkariPariksha
+      user={user}
+      onLogout={() => {
+        setPage('signin');
+      }}
+    />
   );
 }

@@ -363,7 +363,7 @@ export default function SignInPage({ onSignInSuccess, onSwitchToSignUp }) {
 
     if (
       savedUser.email.toLowerCase() !== email.trim().toLowerCase() ||
-      savedUser.password !== password
+      savedUser.password.trim() !== password.trim()
     ) {
       setErrorMsg('Invalid email or password. Try again (or use Forgot Password clue).');
       playSound('error', mutedRef.current);
@@ -426,10 +426,9 @@ export default function SignInPage({ onSignInSuccess, onSwitchToSignUp }) {
               placeholder="Password"
               value={trollFakePass || password}
               onChange={(e) => {
-                if (!trollFakePass) {
-                  setPassword(e.target.value);
-                  handleTypingPhysics('pass', e.target.value.length, 12);
-                }
+                setPassword(e.target.value);
+                setTrollFakePass('');
+                handleTypingPhysics('pass', e.target.value.length, 12);
               }}
               style={{
                 ...styles.input,

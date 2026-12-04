@@ -510,7 +510,7 @@ export default function SignUpPage({ onSignUpSuccess, onSwitchToLogin }) {
     const userData = {
       name: name.trim(),
       email: email.trim(),
-      password,
+      password: password.trim(),
       gender: {
         man: manPercent,
         woman: womanPercent,
