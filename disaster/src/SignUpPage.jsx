@@ -15,10 +15,6 @@ const DIAL_NUMBERS = [
 ];
 
 const STOPPER_ANGLE = 25;
-const START_DATE = new Date(1900, 0, 1).getTime();
-const END_DATE = new Date(2026, 11, 4).getTime();
-const TOTAL_DAYS = Math.floor((END_DATE - START_DATE) / (1000 * 60 * 60 * 24));
-
 // Shared Web Audio Context (Zero browser audio limit errors)
 let sharedAudioCtx = null;
 const getAudioContext = () => {
@@ -129,8 +125,30 @@ export default function SignUpPage({ onSignUpSuccess, onSwitchToLogin }) {
   const [womanPercent, setWomanPercent] = useState(50);
   const [genderHint, setGenderHint] = useState('');
 
-  // DOB Single Slider (1900 - 2026)
-  const [dobDayOffset, setDobDayOffset] = useState(Math.floor(TOTAL_DAYS / 2));
+  // Sequential DOB selector
+  const [dobStep, setDobStep] = useState(1);
+  const [dobYear, setDobYear] = useState(1963);
+  const [dobMonth, setDobMonth] = useState(6);
+  const [dobDay, setDobDay] = useState(18);
+  const [dob, setDob] = useState('');
+  const daysInDobMonth = new Date(dobYear, dobMonth, 0).getDate();
+
+  const updateDobYear = (year) => {
+    setDobYear(year);
+    setDobDay((day) => Math.min(day, new Date(year, dobMonth, 0).getDate()));
+    setDob('');
+  };
+
+  const updateDobMonth = (month) => {
+    setDobMonth(month);
+    setDobDay((day) => Math.min(day, new Date(dobYear, month, 0).getDate()));
+    setDob('');
+  };
+
+  const updateDobDay = (day) => {
+    setDobDay(day);
+    setDob('');
+  };
 
   // Rotary Phone Dialer
   const [phone, setPhone] = useState('');
@@ -159,13 +177,19 @@ export default function SignUpPage({ onSignUpSuccess, onSwitchToLogin }) {
   });
 
   // Format DOB
-  const currentDobDate = new Date(START_DATE + dobDayOffset * 24 * 60 * 60 * 1000);
+  const currentDobDate = new Date(dobYear, dobMonth - 1, dobDay);
   const formattedDob = currentDobDate.toLocaleDateString('en-GB', {
     weekday: 'long',
     day: '2-digit',
     month: 'short',
     year: 'numeric',
   });
+  const dobPayloadValue = currentDobDate.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+  const dobMonthName = currentDobDate.toLocaleDateString('en-GB', { month: 'long' });
 
   // Sequential Password Strength Rules
   const getPasswordRuleStatus = (pwd) => {
@@ -516,7 +540,7 @@ export default function SignUpPage({ onSignUpSuccess, onSwitchToLogin }) {
         woman: womanPercent,
         label: `${manPercent}% Man, ${womanPercent}% Woman`,
       },
-      dob: formattedDob,
+      dob: dob || dobPayloadValue,
       phone: `+91${phone}`,
       createdAt: new Date().toISOString(),
     };
@@ -698,56 +722,147 @@ export default function SignUpPage({ onSignUpSuccess, onSwitchToLogin }) {
 
         <hr style={styles.divider} />
 
-        {/* SECTION 3: Date of Birth Selector (1900 - 2026) */}
+        {/* SECTION 3: Date of Birth Selector */}
         <section style={styles.section}>
           <h2 style={styles.sectionTitle}>3. Date of Birth Selector</h2>
           <p style={styles.dobReadout}>
             Date: <strong>{formattedDob}</strong>
           </p>
 
-          <input
-            type="range"
-            min="0"
-            max={TOTAL_DAYS}
-            value={dobDayOffset}
-            onChange={(e) => setDobDayOffset(Number(e.target.value))}
-            style={styles.retroSlider}
-          />
-
-          <div style={styles.dobControlsRow}>
-            <span style={styles.yearTag}>01 Jan 1900</span>
-            <div style={{ display: 'flex', gap: '6px' }}>
-              <button
-                type="button"
-                onClick={() => setDobDayOffset((d) => Math.max(0, d - 30))}
-                style={styles.retroBtn}
-              >
-                &lt;&lt; -30d
-              </button>
-              <button
-                type="button"
-                onClick={() => setDobDayOffset((d) => Math.max(0, d - 1))}
-                style={styles.retroBtn}
-              >
-                &lt; -1d
-              </button>
-              <button
-                type="button"
-                onClick={() => setDobDayOffset((d) => Math.min(TOTAL_DAYS, d + 1))}
-                style={styles.retroBtn}
-              >
-                +1d &gt;
-              </button>
-              <button
-                type="button"
-                onClick={() => setDobDayOffset((d) => Math.min(TOTAL_DAYS, d + 30))}
-                style={styles.retroBtn}
-              >
-                +30d &gt;&gt;
-              </button>
+          {dobStep === 1 && (
+            <div>
+              <p style={styles.helperText}>Step 1 — Year: {dobYear}</p>
+              <input
+                type="range"
+                min="1900"
+                max="2026"
+                value={dobYear}
+                onChange={(e) => updateDobYear(Number(e.target.value))}
+                style={styles.retroSlider}
+              />
+              <div style={styles.dobControlsRow}>
+                <span style={styles.yearTag}>1900</span>
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => updateDobYear(Math.max(1900, dobYear - 1))}
+                    style={styles.retroBtn}
+                  >
+                    -1y
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateDobYear(Math.min(2026, dobYear + 1))}
+                    style={styles.retroBtn}
+                  >
+                    +1y
+                  </button>
+                  <button type="button" onClick={() => setDobStep(2)} style={styles.retroBtn}>
+                    Lock Year
+                  </button>
+                </div>
+                <span style={styles.yearTag}>2026</span>
+              </div>
             </div>
-            <span style={styles.yearTag}>04 Dec 2026</span>
-          </div>
+          )}
+
+          {dobStep === 2 && (
+            <div>
+              <p style={styles.helperText}>
+                Step 2 — Month: {dobYear} <button
+                  type="button"
+                  onClick={() => setDobStep(1)}
+                  style={styles.dobChangeBtn}
+                >
+                  Change
+                </button>
+              </p>
+              <input
+                type="range"
+                min="1"
+                max="12"
+                value={dobMonth}
+                onChange={(e) => updateDobMonth(Number(e.target.value))}
+                style={styles.retroSlider}
+              />
+              <div style={styles.dobControlsRow}>
+                <span style={styles.yearTag}>Jan</span>
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => updateDobMonth(Math.max(1, dobMonth - 1))}
+                    style={styles.retroBtn}
+                  >
+                    &lt;-1m
+                  </button>
+                  <strong>{dobMonthName}</strong>
+                  <button
+                    type="button"
+                    onClick={() => updateDobMonth(Math.min(12, dobMonth + 1))}
+                    style={styles.retroBtn}
+                  >
+                    +1m&gt;
+                  </button>
+                  <button type="button" onClick={() => setDobStep(3)} style={styles.retroBtn}>
+                    Lock Month
+                  </button>
+                </div>
+                <span style={styles.yearTag}>Dec</span>
+              </div>
+            </div>
+          )}
+
+          {dobStep === 3 && (
+            <div>
+              <p style={styles.helperText}>
+                Step 3 — Day: {dobMonthName} {dobYear} <button
+                  type="button"
+                  onClick={() => setDobStep(2)}
+                  style={styles.dobChangeBtn}
+                >
+                  Change
+                </button>
+              </p>
+              <input
+                type="range"
+                min="1"
+                max={daysInDobMonth}
+                value={dobDay}
+                onChange={(e) => updateDobDay(Number(e.target.value))}
+                style={styles.retroSlider}
+              />
+              <div style={styles.dobControlsRow}>
+                <span style={styles.yearTag}>1</span>
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => updateDobDay(Math.max(1, dobDay - 1))}
+                    style={styles.retroBtn}
+                  >
+                    &lt;-1d
+                  </button>
+                  <strong>{dobDay}</strong>
+                  <button
+                    type="button"
+                    onClick={() => updateDobDay(Math.min(daysInDobMonth, dobDay + 1))}
+                    style={styles.retroBtn}
+                  >
+                    +1d&gt;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDob(dobPayloadValue);
+                    }}
+                    style={styles.retroBtn}
+                  >
+                    Confirm DOB
+                  </button>
+                </div>
+                <span style={styles.yearTag}>{daysInDobMonth}</span>
+              </div>
+            </div>
+          )}
         </section>
 
         <hr style={styles.divider} />
@@ -1050,6 +1165,16 @@ const styles = {
     fontSize: '15px',
     margin: '8px 0 12px',
     color: '#111111',
+  },
+  dobChangeBtn: {
+    border: 'none',
+    background: 'none',
+    color: '#111111',
+    fontFamily: 'Georgia, serif',
+    fontSize: '11px',
+    padding: '0 4px',
+    textDecoration: 'underline',
+    cursor: 'pointer',
   },
   dobControlsRow: {
     display: 'flex',
