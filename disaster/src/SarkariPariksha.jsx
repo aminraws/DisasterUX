@@ -472,8 +472,7 @@ export default function SarkariPariksha({ user: propUser, onLogout }) {
     setOtpBoxes((prev) => {
       const updated = [...prev];
       if (index === 0) {
-        const remainingBoxesEmpty = prev[1] === '' && prev[2] === '' && prev[3] === '';
-        updated[0] = digitsOnly.slice(0, remainingBoxesEmpty ? 4 : 1);
+        updated[0] = digitsOnly.slice(0, 4);
       } else {
         updated[0] = updated[0].slice(0, 1);
         updated[index] = digitsOnly.slice(-1);
@@ -1575,7 +1574,11 @@ const styles = {
     border: '2px solid #3b82f6',
     borderRadius: '6px',
     textAlign: 'center',
-    fontSize: '16px',
+    color: '#111111',
+    padding: '0 2px',
+    fontSize: '14px',
+    letterSpacing: '0px',
+    fontFamily: 'monospace',
     fontWeight: 600,
     outline: 'none',
     backgroundColor: '#ffffff',
