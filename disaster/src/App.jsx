@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import SignUpPage from './SignUpPage';
 import SignInPage from './SignInPage';
 import SarkariPariksha from './SarkariPariksha';
+import SarkariYojnaOverlay from './SarkariYojnaOverlay';
 
 export default function App() {
   const [user, setUser] = useState(() => {
@@ -15,8 +16,10 @@ export default function App() {
   // Start on signup if no user exists, otherwise signin
   const [page, setPage] = useState(() => (user ? 'signin' : 'signup'));
 
+  let pageContent;
+
   if (page === 'signup') {
-    return (
+    pageContent = (
       <SignUpPage
         onSignUpSuccess={(newUser) => {
           setUser(newUser);
@@ -25,10 +28,8 @@ export default function App() {
         onSwitchToLogin={() => setPage('signin')}
       />
     );
-  }
-
-  if (page === 'signin') {
-    return (
+  } else if (page === 'signin') {
+    pageContent = (
       <SignInPage
         onSignInSuccess={(loggedInUser) => {
           setUser(loggedInUser);
@@ -37,14 +38,21 @@ export default function App() {
         onSwitchToSignUp={() => setPage('signup')}
       />
     );
+  } else {
+    pageContent = (
+      <SarkariPariksha
+        user={user}
+        onLogout={() => {
+          setPage('signin');
+        }}
+      />
+    );
   }
 
   return (
-    <SarkariPariksha
-      user={user}
-      onLogout={() => {
-        setPage('signin');
-      }}
-    />
+    <>
+      {pageContent}
+      <SarkariYojnaOverlay />
+    </>
   );
 }

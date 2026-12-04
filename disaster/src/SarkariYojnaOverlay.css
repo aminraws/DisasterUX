@@ -1,0 +1,263 @@
+.sarkari-yojna-poster {
+  position: fixed;
+  width: 150px;
+  height: 225px;
+  overflow: hidden;
+  border: 3px solid #cfc4ad;
+  background: #e8dcc5;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0.2;
+  filter: grayscale(100%);
+  pointer-events: none;
+}
+
+.sarkari-yojna-poster.left {
+  left: calc(50% - 510px);
+}
+
+.sarkari-yojna-poster.right {
+  right: calc(50% - 510px);
+}
+
+.sarkari-yojna-poster.top {
+  top: 7vh;
+}
+
+.sarkari-yojna-poster.bottom {
+  bottom: 7vh;
+}
+
+.sarkari-yojna-watermark {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  width: 110px;
+  height: 110px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.sarkari-yojna-backdrop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sarkari-yojna-poster-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 92vw;
+  height: 88vh;
+  padding: 28px 36px 20px;
+  overflow: auto;
+  border: 3px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+}
+
+.sarkari-yojna-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border: 2px solid #111111;
+  border-radius: 0;
+  background: #dc2626;
+  color: #ffffff;
+  font: 700 12px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.sarkari-yojna-poster-header {
+  display: flex;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 32px 12px;
+  border-bottom: 3px double #111111;
+}
+
+.sarkari-yojna-poster-header h2 {
+  margin: 0;
+  color: #111111;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.4vw, 36px);
+  letter-spacing: 0.025em;
+  font-weight: 700;
+}
+
+.sarkari-yojna-poster-kicker {
+  margin: 12px 0 4px;
+  color: #5b4b2b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.sarkari-yojna-headline {
+  margin: 8px 0 20px;
+  color: #8d2718;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 3.2vw, 48px);
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+.sarkari-yojna-poster-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 5vw, 70px);
+  padding: 4px 2vw;
+}
+
+.sarkari-yojna-hero-portrait {
+  flex: 0 1 32vw;
+  width: 32vw;
+  max-width: 380px;
+  height: 48vh;
+  overflow: hidden;
+  border: 2px solid #111111;
+  background: #e8dcc5;
+  filter: grayscale(100%) sepia(18%);
+  box-shadow: 5px 5px 0 #c6b682;
+}
+
+.sarkari-yojna-achievements {
+  max-width: 600px;
+  text-align: left;
+}
+
+.sarkari-yojna-achievements h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #8e7c51;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: 0.06em;
+}
+
+.sarkari-yojna-slogan {
+  margin: 0 0 16px;
+  color: #8d2718;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 700;
+}
+
+.sarkari-yojna-achievements ul {
+  margin: 0;
+  padding-left: 24px;
+  font-size: clamp(14px, 1.35vw, 19px);
+  line-height: 1.6;
+}
+
+.sarkari-yojna-achievements li {
+  margin: 8px 0;
+}
+
+.sarkari-yojna-motto {
+  display: block;
+  margin-top: 20px;
+  color: #5b4b2b;
+  font-size: clamp(13px, 1.4vw, 18px);
+  letter-spacing: 0.06em;
+}
+
+.sarkari-yojna-poster-footer {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #aaa;
+  color: #555;
+  font-size: 12px;
+}
+
+.sarkari-yojna-escape-warning {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 2px solid #b91c1c;
+  background: #fff0ef;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 1050px) {
+  .sarkari-yojna-poster {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .sarkari-yojna-poster-frame {
+    padding: 38px 14px 14px;
+  }
+
+  .sarkari-yojna-poster-header {
+    min-height: 40px;
+    padding: 0 10px 8px;
+  }
+
+  .sarkari-yojna-poster-kicker {
+    font-size: 10px;
+  }
+
+  .sarkari-yojna-headline {
+    margin-bottom: 10px;
+  }
+
+  .sarkari-yojna-poster-content {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .sarkari-yojna-hero-portrait {
+    flex: 0 1 auto;
+    width: 34vw;
+    height: 26vh;
+    min-height: 140px;
+  }
+
+  .sarkari-yojna-achievements {
+    text-align: center;
+  }
+
+  .sarkari-yojna-achievements h3 {
+    margin-bottom: 6px;
+  }
+
+  .sarkari-yojna-achievements ul {
+    padding-left: 18px;
+    text-align: left;
+  }
+
+  .sarkari-yojna-achievements li {
+    margin: 3px 0;
+  }
+
+  .sarkari-yojna-motto {
+    margin-top: 8px;
+  }
+
+  .sarkari-yojna-poster-footer {
+    margin-top: 8px;
+  }
+}
